@@ -68,3 +68,7 @@ Scene Setter needs `configuration.yaml` to load `scenes.yaml`, which it does unl
     PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests/core
 
 The full suite needs `pytest-homeassistant-custom-component`, which runs on Linux (or WSL) only.
+
+## More integrations
+
+Part of a small family of Home Assistant integrations, built the same way and made to work together: see them all at [olivergill.com/home-assistant](https://olivergill.com/home-assistant/).
