@@ -9,7 +9,7 @@ VERSION = "0.5.2"  # must match manifest.json and the page (a test checks)
 CONF_ROOMS = "rooms"
 CONF_EXCLUDE = "exclude"
 CONF_INCLUDE = "include"
-# Leave apostrophes out of new scene entity ids (olis_office_dim, not oli_s_office_dim).
+# Leave apostrophes out of new scene entity ids (alexs_office_dim, not alex_s_office_dim).
 CONF_NO_APOSTROPHES = "no_apostrophes_in_ids"
 
 # An entity (or its device) with this label is never saved in a scene.

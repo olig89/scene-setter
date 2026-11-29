@@ -98,28 +98,28 @@ async def test_save_over_a_given_scene_keeps_its_name(hass, house):
 
 
 async def test_apostrophe_stays_in_the_entity_id_by_default(hass, house):
-    office = house.area("Oli's Office")
+    office = house.area("Alex's Office")
     house.add("light.desk", "on", {"brightness": 90, "color_mode": "brightness"}, office)
 
     result = await save(hass, area_id=office, name="Dim")
 
-    assert result["scene"] == "scene.oli_s_office_dim"
+    assert result["scene"] == "scene.alex_s_office_dim"
 
 
 async def test_apostrophe_is_dropped_from_the_entity_id_not_the_name(hass, house):
     hass.config_entries.async_update_entry(house.entry, options={"no_apostrophes_in_ids": True})
-    office = house.area("Oli's Office")
+    office = house.area("Alex's Office")
     house.add("light.desk", "on", {"brightness": 90, "color_mode": "brightness"}, office)
 
     result = await save(hass, area_id=office, name="Dim")
 
-    assert result["scene"] == "scene.olis_office_dim"
-    assert hass.states.get("scene.olis_office_dim").attributes["friendly_name"] == "Oli's Office Dim"
-    assert stored(house)[0]["name"] == "Oli's Office Dim"
+    assert result["scene"] == "scene.alexs_office_dim"
+    assert hass.states.get("scene.alexs_office_dim").attributes["friendly_name"] == "Alex's Office Dim"
+    assert stored(house)[0]["name"] == "Alex's Office Dim"
     assert [s.name for s in house.setter.scenes(office)] == ["Dim"]
 
     again = await save(hass, area_id=office, name="dim")
-    assert again["scene"] == "scene.olis_office_dim"
+    assert again["scene"] == "scene.alexs_office_dim"
     assert again["created"] is False
 
 

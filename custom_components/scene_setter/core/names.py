@@ -47,9 +47,9 @@ def short_name(room: str, full: str) -> str:
 def id_text(full: str) -> str:
     """The text a new scene's entity id is made from: ``full`` without apostrophes.
 
-    Home Assistant turns an apostrophe into an underscore, so "Oli's Office Dim"
-    would become ``scene.oli_s_office_dim``. Dropping them gives
-    ``scene.olis_office_dim``. The name people see keeps its apostrophes.
+    Home Assistant turns an apostrophe into an underscore, so "Alex's Office Dim"
+    would become ``scene.alex_s_office_dim``. Dropping them gives
+    ``scene.alexs_office_dim``. The name people see keeps its apostrophes.
     """
     return "".join(c for c in full if c not in APOSTROPHES)
 

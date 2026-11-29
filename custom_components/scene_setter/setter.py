@@ -360,7 +360,7 @@ class SceneSetter:
                     data[data.index(old)] = config
                 if new and self.entry.options.get(CONF_NO_APOSTROPHES):
                     # Claim the entity id before Home Assistant makes one from the name,
-                    # so an apostrophe doesn't become an underscore (olis_, not oli_s_).
+                    # so an apostrophe doesn't become an underscore (alexs_, not alex_s_).
                     registry.async_get_or_create(
                         SCENE, HA_SCENES, config_id, suggested_object_id=id_text(config[CONF_NAME])
                     )

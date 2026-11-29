@@ -102,13 +102,13 @@ async def test_page_gets_the_sensor_of_each_scene(hass, house):
 
 async def test_sensor_follows_the_scene_entity_id_without_apostrophes(hass, house):
     hass.config_entries.async_update_entry(house.entry, options={"no_apostrophes_in_ids": True})
-    office = house.area("Oli's Office")
+    office = house.area("Alex's Office")
     house.add("light.desk", "on", {"brightness": 90, "color_mode": "brightness"}, office)
 
     await save(hass, area_id=office, name="Dim")
     await hass.async_block_till_done()
 
-    assert hass.states.get("binary_sensor.olis_office_dim_active").state == "on"
+    assert hass.states.get("binary_sensor.alexs_office_dim_active").state == "on"
 
 
 async def test_page_gets_each_scene_s_level(hass, house):
